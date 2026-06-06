@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: #08080c;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --surface: rgba(20, 20, 25, 0.75);
+  --surface-hover: rgba(30, 30, 38, 0.85);
+  --border: rgba(255, 255, 255, 0.06);
+  --accent: #10b981;
+  --accent-light: #34d399;
+  --accent-dark: #059669;
+  --accent-bg: rgba(16, 185, 129, 0.08);
+  --accent-border: rgba(16, 185, 129, 0.2);
+  --streak: linear-gradient(135deg, #f59e0b, #ef4444);
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.08);
+  
+  /* Additional glassmorphic and translucent utility tokens */
+  --sidebar-bg: rgba(10, 10, 15, 0.85);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.03);
+  --glass-bg-hover: rgba(255, 255, 255, 0.06);
+  --glass-bg-card: rgba(255, 255, 255, 0.02);
+  --glass-bg-accent: rgba(16, 185, 129, 0.05);
+  --glass-bg-danger: rgba(239, 68, 68, 0.05);
+}
+
+[data-theme="light"] {
+  --bg: #f3f4f6;
+  --text: #0f172a;
+  --muted: #64748b;
+  --surface: rgba(255, 255, 255, 0.75);
+  --surface-hover: rgba(255, 255, 255, 0.9);
+  --border: rgba(15, 23, 42, 0.08);
+  --accent: #10b981;
+  --accent-light: #059669;
+  --accent-dark: #047857;
+  --accent-bg: rgba(16, 185, 129, 0.06);
+  --accent-border: rgba(16, 185, 129, 0.15);
+  
+  /* Additional glassmorphic and translucent utility tokens for light mode */
+  --sidebar-bg: rgba(243, 244, 246, 0.85);
+  --glass-bg-subtle: rgba(0, 0, 0, 0.03);
+  --glass-bg-hover: rgba(0, 0, 0, 0.06);
+  --glass-bg-card: rgba(0, 0, 0, 0.02);
+  --glass-bg-accent: rgba(16, 185, 129, 0.04);
+  --glass-bg-danger: rgba(239, 68, 68, 0.04);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.glass-panel {
+  background-color: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1);
+}
+
+.glass-button {
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(4px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.glass-button:hover {
+  opacity: 0.8;
+}
+
+.primary-button {
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s;
+  box-shadow: 0 10px 15px -3px rgba(34,197,94,0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+.primary-button:hover {
+  background-color: var(--accent-light);
+  box-shadow: 0 10px 15px -3px rgba(34,197,94,0.4);
+}
